@@ -1,0 +1,51 @@
+# 连接工具、站点配置与生成的分发包
+admin.json
+server.txt
+trial-group.json
+web-model.json
+accounts.json
+client_token
+known_hosts
+networks.conf
+pilot-ip
+backup.env
+*.crt
+*.ovpn
+*.zip
+*.tar.gz
+
+# 本地配置和密钥
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# 本地科研资料、运行数据和临时文件
+/data/
+/local/
+/.tmp/
+.ember/
+.dsh/skills/ember-*/
+*.sqlite3
+*.sqlite3-*
+*.log
+
+# Python 和 JavaScript 本地环境及缓存
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.pnpm-store/
+
+# 操作系统生成的文件
+.DS_Store
+Thumbs.db
+Desktop.ini

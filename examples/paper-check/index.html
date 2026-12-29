@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>论文数据核对 · EmberAgent 离线原型</title>
+  <link rel="stylesheet" href="../../ember/static/style.css">
+  <style>
+    .brand b {color:var(--accent)}
+    .bar {justify-content:space-between; min-height:62px; padding-block:12px}
+    .heading {gap:16px}
+    .stack {margin-top:18px}
+    .grid {display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:16px; align-items:start}
+    article {min-width:0}
+    h2 {font-size:17px}
+    #source {font-size:18px}
+    #metrics {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; padding:15px 20px}
+    #metrics dt {font-size:13px}
+    #metrics dd {font-size:24px; font-weight:600; font-variant-numeric:tabular-nums}
+    #metrics span {color:var(--muted); font-size:15px; font-weight:400}
+    .warning {border-left:3px solid #ce7921; background:#fff6e8; padding:10px 14px; color:#75420e}
+    .finding {border-top:1px solid var(--line); padding-top:14px}
+    .finding + .finding {margin-top:14px}
+    .finding p {margin:6px 0; line-height:1.7}
+    .location {color:#526479; font-size:13px}
+    .note {font-size:13px; line-height:1.8; color:#526479}
+    .strong {font-weight:600; color:#20303d}
+    #comparison {margin-top:12px}
+    .pair {grid-template-columns:1fr auto}
+    summary {font-size:13px}
+    details p {margin-top:8px}
+    @media(max-width:740px) {
+      .grid {grid-template-columns:minmax(0,1fr)}
+      #metrics {grid-template-columns:1fr 1fr; padding:12px}
+      #metrics dd {font-size:20px}
+      .actions button {font-size:12px; padding:6px 9px}
+    }
+  </style>
+  <script defer src="examples.js"></script>
+  <script defer src="reader.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap"><div class="bar">
+    <div class="brand"><b>EmberAgent</b></div>
+    <span class="tag blue">离线原型 · 仅在本机读取</span>
+  </div></div></header>
+  <main class="wrap">
+    <div class="heading">
+      <div>
+        <h1>论文数据核对</h1>
+        <p>查看 PaperDataCheck 0.2.0 的报告摘要。此页不执行扫描，不上传文件。</p>
+      </div>
+      <input type="file" id="report" accept=".json" hidden>
+      <button type="button" id="open" class="primary">打开本机 JSON 报告</button>
+    </div>
+    <div class="actions" id="cases" role="group" aria-label="切换合成样例"><small>合成样例</small></div>
+    <div class="stack">
+      <div role="alert" class="warning" id="error" hidden></div>
+      <article id="summary" aria-live="polite">
+        <div class="line"><h2 id="source"></h2><span id="status" class="tag"></span></div>
+        <dl id="metrics"></dl>
+        <div id="warnings" hidden class="warning"></div>
+        <div id="comparison" class="note"></div>
+      </article>
+      <div class="grid" id="result">
+        <article><h2>待人工复核</h2><div id="items"></div></article>
+        <article>
+          <h2>检查范围</h2>
+          <dl id="coverage"></dl>
+          <div class="note" id="tables"></div>
+          <p class="note">请对照原页、原始记录和分析代码。序列匹配可能源于已声明的仿真或插补。没有命中也不能证明数据真实。</p>
+        </article>
+      </div>
+      <p class="fine">完整明细和截图请在原工具生成的同名 HTML 中查看。报告可能包含原文、数值和本机路径，请按原稿权限保管。</p>
+    </div>
+  </main>
+</body>
+</html>

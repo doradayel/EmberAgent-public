@@ -1,0 +1,7 @@
+[Unit]
+Description=Notify local on-call monitoring of failed EmberAgent backup
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/logger -p daemon.alert -t ember-backup "Off-host backup failed. Check mount, storage and latest verified point."
+NoNewPrivileges=true

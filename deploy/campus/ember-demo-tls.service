@@ -1,0 +1,28 @@
+[Unit]
+Description=Private HTTPS gateway for EmberAgent synthetic pilot
+After=network-online.target ember-demo.service
+Wants=network-online.target ember-demo.service
+
+[Service]
+User=demo-gateway
+Group=demo-gateway
+UMask=0077
+RuntimeDirectory=ember-demo-tls
+RuntimeDirectoryMode=0700
+ExecStartPre=/opt/ember-demo/nginx -e stderr -c /etc/ember-demo/nginx.conf -t
+ExecStart=/opt/ember-demo/nginx -e stderr -c /etc/ember-demo/nginx.conf -g 'daemon off;'
+KillSignal=SIGQUIT
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+MemoryMax=128M
+TasksMax=16
+
+[Install]
+WantedBy=multi-user.target

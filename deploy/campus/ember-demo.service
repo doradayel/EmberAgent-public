@@ -1,0 +1,30 @@
+[Unit]
+Description=EmberAgent synthetic pilot API
+Wants=ember-demo-vault.service
+After=ember-demo-vault.service
+
+[Service]
+User=demo-api
+Group=demo-seal
+UMask=0027
+WorkingDirectory=/opt/ember-demo/app
+Environment=EMBER_VAULT_SOCKET=/run/ember-demo-vault/seal.sock
+ExecStart=/opt/ember-demo/app/.venv/bin/python -B -m ember serve --root /srv/ember-demo --port 8766 --frame-origin http://127.0.0.1:*
+Restart=on-failure
+RestartSec=4
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/srv/ember-demo
+ReadOnlyPaths=/srv/ember-demo/datasets
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+IPAddressDeny=any
+IPAddressAllow=localhost
+CapabilityBoundingSet=
+MemoryMax=768M
+TasksMax=100
+
+[Install]
+WantedBy=multi-user.target

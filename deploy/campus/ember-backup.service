@@ -1,0 +1,20 @@
+[Unit]
+Description=EmberAgent verified off-host backup
+After=network-online.target
+OnFailure=ember-backup-alert.service
+
+[Service]
+Type=oneshot
+User=demo-api
+Group=demo-seal
+UMask=0077
+WorkingDirectory=/opt/ember-demo/app
+EnvironmentFile=/etc/ember-demo/backup.env
+ExecStart=/opt/ember-demo/app/.venv/bin/python -B -m tools.daily_backup --root /srv/ember-demo --stage ${STAGE} --mount ${MOUNT} --expected ${SOURCE}
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+ReadOnlyPaths=/srv/ember-demo/datasets
+CapabilityBoundingSet=
+TimeoutStartSec=2h

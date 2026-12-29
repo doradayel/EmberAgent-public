@@ -1,0 +1,5 @@
+{
+  "endpoint": "https://model.example.invalid/v1/chat/completions",
+  "model": "replace-with-model-id",
+  "api_key": "replace-on-server"
+}

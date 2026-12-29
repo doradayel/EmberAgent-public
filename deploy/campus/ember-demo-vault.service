@@ -1,0 +1,26 @@
+[Unit]
+Description=EmberAgent independent dataset sealer
+
+[Service]
+User=demo-vault
+Group=demo-seal
+UMask=0027
+WorkingDirectory=/opt/ember-demo/app
+RuntimeDirectory=ember-demo-vault
+RuntimeDirectoryMode=0750
+ExecStart=/opt/ember-demo/app/.venv/bin/python -B -m ember.vault --root /srv/ember-demo --socket /run/ember-demo-vault/seal.sock --api-uid @API_UID@
+Restart=on-failure
+RestartSec=4
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/srv/ember-demo/datasets
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=
+MemoryMax=256M
+TasksMax=32
+
+[Install]
+WantedBy=multi-user.target

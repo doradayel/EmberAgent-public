@@ -1,0 +1,11 @@
+- insert:
+    - id: ember-research-panel
+      name: ember-research-panel
+- id: session-log-deepseek
+  disabled: true
+- id: session-telemetry-otel
+  disabled: true
+- id: desktop-product-telemetry
+  disabled: true
+- id: product-analytics
+  disabled: true
